@@ -106,11 +106,13 @@ def audit():
     items = "".join(f"<li>{t} &middot; {u} &middot; {w}</li>" for t, u, w in AUDIT[-50:])
     return render_template_string(PAGE, host=HOST, target=TARGET, body=f"<p>This container's audit log ({len(AUDIT)} events):</p><ul>{items}</ul><a href='/'>back</a>")
 
+
 @app.route("/logout")
 def logout():
     session.clear()
     return redirect(url_for("login"))
 
+@app.route("/health")
 @app.route("/healthz")
 def healthz():
     return {"status": "ok", "host": HOST, "target": TARGET}
